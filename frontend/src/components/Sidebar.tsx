@@ -14,18 +14,18 @@ const Sidebar: React.FC<SidebarProps> = ({
   isCollapsed = false,
   onToggleCollapse,
 }) => {
+
+
   const sidebarStyle: React.CSSProperties = {
-    width: isCollapsed ? "80px" : "360px",
-    height: "100vh",
-    background: `linear-gradient(180deg, ${COLORS.primary.p01} 0%, ${COLORS.primary.p02} 100%)`,
-    display: "flex",
-    flexDirection: "column",
-    borderRight: `1px solid ${COLORS.secondary.s04}`,
-    position: "fixed",
-    left: 0,
-    top: 0,
-    transition: "width 0.1s ease",
-  };
+  width: isCollapsed ? "100px" : "clamp(100px, 22vw, 360px)",
+  minHeight: "100vh",
+  background: `linear-gradient(180deg, ${COLORS.primary.p01} 0%, ${COLORS.primary.p02} 100%)`,
+  display: "flex",
+  flexDirection: "column",
+  borderRight: `1px solid ${COLORS.secondary.s04}`,
+  flexShrink: 1,
+  transition: "width 0.2s ease",
+};
 
   const headerStyle: React.CSSProperties = {
     padding: "24px 16px",
@@ -63,7 +63,6 @@ const Sidebar: React.FC<SidebarProps> = ({
     fontSize: "24px",
     fontWeight: 700,
     color: COLORS.primary.p09,
-    lineHeight: 1.2,
   };
 
   const toggleButtonStyle: React.CSSProperties = {
@@ -108,18 +107,20 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside style={sidebarStyle}>
+    <aside style={sidebarStyle} className="app-sidebar">
+      
       <div style={headerStyle}>
         <div style={logoStyle}>
-          <span style={logoIconStyle}>$</span>
-          <div style={logoTextStyle}>
-            <div style={logoTitleStyle}>Expense Tracker</div>
+          <span style={logoIconStyle} className="logo-icon">$</span>
+          <div style={logoTextStyle} className="sidebar-logo-text">
+            <div style={logoTitleStyle} className="sidebar-logo-text">Expense Tracker</div>
           </div>
         </div>
         <button
           style={toggleButtonStyle}
           aria-label="Toggle sidebar"
           onClick={onToggleCollapse}
+          className="sidebar-toggle-button"
         >
           <svg
             width="24"
@@ -166,7 +167,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             <line x1="8" y1="2" x2="8" y2="6" />
             <line x1="3" y1="10" x2="21" y2="10" />
           </svg>
-          <span style={navTextStyle}>History</span>
+          <span style={navTextStyle} className="sidebar-nav-text">History</span>
         </button>
       </nav>
     </aside>

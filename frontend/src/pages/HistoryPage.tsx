@@ -103,8 +103,6 @@ const HistoryPage: React.FC = () => {
   const totalCount = categories.reduce((sum, cat) => sum + cat.count, 0);
 
   const pageStyle: React.CSSProperties = {
-    padding: "48px 64px",
-    minHeight: "100vh",
     background: COLORS.secondary.s01,
   };
 
@@ -125,8 +123,6 @@ const HistoryPage: React.FC = () => {
     fontSize: "40px",
     fontWeight: 700,
     color: COLORS.secondary.s10,
-    margin: 0,
-    flexShrink: 0,
   };
 
   const loadingStyle: React.CSSProperties = {
@@ -139,10 +135,11 @@ const HistoryPage: React.FC = () => {
   };
 
   return (
-    <div style={pageStyle}>
-      <div style={headerStyle}>
-        <div style={leftHeaderStyle}>
-          <h1 style={titleStyle}>Expense History</h1>
+    <div style={pageStyle} className="history-page">
+
+      <div style={headerStyle} className="history-page-header">
+        <div style={leftHeaderStyle} className="history-page-header-left">
+          <h1 style={titleStyle} className="history-page-title">Expense History</h1>
           <YearNavigation
             currentYear={selectedYear}
             onYearChange={handleYearChange}

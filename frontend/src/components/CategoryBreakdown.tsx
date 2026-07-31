@@ -136,6 +136,7 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
     <div style={containerStyle}>
       <div
         style={totalStyle}
+        className="category-breakdown-total"
         onClick={() => setIsCollapsed(!isCollapsed)}
         role="button"
         tabIndex={0}
@@ -146,11 +147,12 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
           }
         }}
       >
-        <span style={totalLabelStyle}>TOTAL:</span>
-        <span style={totalAmountStyle}>{formatAmount(total)}</span>
-        <span style={totalCountStyle}>({totalCount} transactions)</span>
+        <span style={totalLabelStyle} className="category-breakdown-label">TOTAL:</span>
+        <span style={totalAmountStyle} className="category-breakdown-amount">{formatAmount(total)}</span>
+        <span style={totalCountStyle} className="category-breakdown-count">({totalCount} transactions)</span>
         <button
           style={toggleButtonStyle}
+          className="category-breakdown-toggle"
           aria-label={isCollapsed ? "Expand" : "Collapse"}
           onClick={(e) => {
             e.stopPropagation();
@@ -186,6 +188,7 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
             <div
               key={category.category}
               style={itemStyle}
+              className="category-item"
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = COLORS.secondary.s02;
                 e.currentTarget.style.transform = "translateY(-2px)";
@@ -198,19 +201,19 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
                 e.currentTarget.style.boxShadow = "none";
               }}
             >
-              <div style={itemInfoStyle}>
-                <span style={itemIconStyle}>
+              <div style={itemInfoStyle} className="category-item-info">
+                <span style={itemIconStyle} className="category-item-icon">
                   {CATEGORY_EMOJIS[category.category] || "📊"}
                 </span>
                 <div style={itemDetailsStyle}>
-                  <div style={itemNameStyle}>{category.category}</div>
-                  <div style={itemCountStyle}>
+                  <div style={itemNameStyle} className="category-item-name">{category.category}</div>
+                  <div style={itemCountStyle} className="category-item-count">
                     {category.count} transaction
                     {category.count !== 1 ? "s" : ""}
                   </div>
                 </div>
               </div>
-              <div style={itemAmountStyle}>{formatAmount(category.amount)}</div>
+              <div style={itemAmountStyle} className="category-item-amount">{formatAmount(category.amount)}</div>
             </div>
           ))}
         </div>

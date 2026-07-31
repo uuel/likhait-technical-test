@@ -13,12 +13,10 @@ export function YearNavigation({
   const containerStyle: React.CSSProperties = {
     display: "flex",
     alignItems: "center",
-    gap: "16px",
   };
 
   const buttonStyle: React.CSSProperties = {
-    width: "48px",
-    height: "48px",
+    padding: "10px",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -35,14 +33,15 @@ export function YearNavigation({
     fontSize: "36px",
     fontWeight: 700,
     color: COLORS.secondary.s10,
-    minWidth: "120px",
+    width: "120px",
     textAlign: "center",
   };
 
   return (
-    <div style={containerStyle}>
+    <div style={containerStyle} className="history-page-year-container">
       <button
         style={buttonStyle}
+        className="history-page-year-button"
         onClick={() => onYearChange(currentYear - 1)}
         onMouseEnter={(e) => {
           e.currentTarget.style.background = COLORS.secondary.s02;
@@ -55,9 +54,10 @@ export function YearNavigation({
       >
         ←
       </button>
-      <div style={yearStyle}>{currentYear}</div>
+      <div style={yearStyle} className="history-page-year-number">{currentYear}</div>
       <button
         style={buttonStyle}
+        className="history-page-year-button"
         onClick={() => onYearChange(currentYear + 1)}
         onMouseEnter={(e) => {
           e.currentTarget.style.background = COLORS.secondary.s02;

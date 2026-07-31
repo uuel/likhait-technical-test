@@ -15,8 +15,7 @@ function App() {
 
   const mainStyle: React.CSSProperties = {
     flex: 1,
-    marginLeft: isSidebarCollapsed ? "80px" : "360px",
-    transition: "margin-left 0.3s ease",
+    minWidth: 0,
   };
 
   const handleToggleSidebar = () => {
