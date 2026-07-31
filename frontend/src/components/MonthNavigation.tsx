@@ -61,6 +61,7 @@ export function MonthNavigation({
     maxWidth: "900px",
     marginRight: "32px",
     flex: 1,
+    minWidth: 0,
   };
 
   const navigationButtonStyle: React.CSSProperties = {
@@ -94,10 +95,11 @@ export function MonthNavigation({
   });
 
   return (
-    <div style={wrapperStyle}>
+    <div style={wrapperStyle} className="history-page-month-container" >
       <button
         style={navigationButtonStyle}
         onClick={handlePreviousMonth}
+        className="month-nav-arrow"
         onMouseEnter={(e) => {
           e.currentTarget.style.background = COLORS.primary.p04;
         }}
@@ -108,7 +110,7 @@ export function MonthNavigation({
       >
         ←
       </button>
-      <div style={containerStyle}>
+      <div style={containerStyle} className="month-navigation-grid">
         {MONTHS.map((month) => (
           <button
             key={month.value}
@@ -132,6 +134,7 @@ export function MonthNavigation({
       <button
         style={navigationButtonStyle}
         onClick={handleNextMonth}
+        className="month-nav-arrow"
         onMouseEnter={(e) => {
           e.currentTarget.style.background = COLORS.primary.p04;
         }}

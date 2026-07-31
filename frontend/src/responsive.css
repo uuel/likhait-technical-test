@@ -1,0 +1,314 @@
+/* Responsive overrides - inline styles handle the desktop-first
+   defaults; these media queries adjust layout for smaller viewports
+   where inline styles can't express breakpoints. */
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.history-page {
+  padding: 48px 64px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1480px) { 
+    
+  .month-navigation-grid {
+     grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .logo-icon {
+    height: 32px !important;
+    width: 32px !important;
+    font-size: 18px !important;
+  }
+
+  .sidebar-logo-text {
+    font-size: 18px !important;
+  }
+    
+}
+
+@media (max-width: 1230px) {
+
+   .month-navigation-grid {
+     grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .history-page-header {
+    gap: 10px;
+  }
+
+  .history-page-title {
+    font-size: 25px !important;
+  }
+
+  .history-page-year-number {
+    font-size: 28px !important;
+  }
+
+  .logo-icon {
+    height: 35px !important;
+    width: 35px !important;
+    font-size: 15px !important;
+  }
+
+  .sidebar-logo-text {
+    font-size: 15px !important;
+  }
+
+
+}
+
+
+@media (max-width: 1000px) {
+
+  .logo-icon {
+    height: 32px !important;
+    width: 32px !important;
+    border-radius: 7px !important;
+  }
+ 
+}
+
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    width: 64px !important;
+  }
+
+  .sidebar-logo-text,
+  .sidebar-nav-text {
+    display: none !important;
+  }
+
+  .sidebar-toggle-button {
+    display: none !important;
+  }
+
+  .app-main {
+    margin-left: 64px !important;
+  }
+
+  .history-page {
+    padding: 24px 16px !important;
+  }
+
+  .month-navigation-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .calendar-table-wrapper {
+    overflow-x: auto !important;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .history-page-header {
+    flex-wrap: wrap !important;
+    row-gap: 10px !important;
+  }
+
+  /* .history-page-year-container {
+    gap: 10px !important;
+  } */
+
+  .history-page-header-left {
+    row-gap: 12px !important;
+  }
+
+  .history-page-title {
+    font-size: 20px !important;
+  }
+
+   .history-page-year-number {
+    font-size: 20px !important;
+    width: 80px !important;
+  }
+
+  .history-page-year-button {
+    padding: 10px !important;
+    font-size: 10px !important;
+  }
+
+  .month-navigation-grid button {
+    padding: 8px 4px !important;
+    font-size: 13px !important;
+  }
+
+  .month-nav-arrow {
+    min-width: 36px !important;
+    padding: 8px !important;
+    flex-shrink: 0 !important;
+  }
+  
+}
+
+@media (max-width: 640px) {
+  .calendar-table-wrapper table {
+    display: block !important;
+    border: none !important;
+    width: 100% !important;
+  }
+
+  .calendar-table-wrapper thead {
+    display: none !important;
+  }
+
+  .calendar-table-wrapper tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .calendar-table-wrapper .expense-row {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 12px !important;
+    border: 1px solid #e1dcdc !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+  }
+
+  .calendar-table-wrapper .expense-row td {
+    display: flex !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: right !important;
+    border-bottom: none !important;
+    padding: 4px 8px !important;
+  }
+
+  .calendar-table-wrapper .expense-row td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6e6b6b;
+    text-align: left;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+
+  .calendar-table-wrapper .expense-row td[data-label="Actions"] {
+    justify-content: flex-end !important;
+    padding: 10px 8px 4px 8px !important;
+    margin-top: 6px !important;
+    border-top: 1px solid #e1dcdc !important;
+  }
+
+  .calendar-table-wrapper .expense-row td[data-label="Actions"]::before {
+    display: none;
+  }
+
+
+.calendar-table-wrapper .expense-row td[data-label="Category"] > span {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.calendar-table-wrapper .expense-row td[data-label="Category"] span span:last-child {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+}
+
+@media (max-width: 580px) {
+  .history-page-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .history-page-header-left {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .history-page-title {
+    white-space: nowrap !important;
+    font-size: 22px !important;
+  }
+
+  .history-page-month-container {
+    gap: 10px !important;
+  }
+
+  .month-navigation-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .month-nav-arrow {
+    display: none !important;
+  }
+
+  .history-page-month-container {
+    justify-content: center !important;
+  }
+
+    .category-breakdown-total {
+    flex-wrap: wrap !important;
+    row-gap: 6px !important;
+  }
+
+  .category-breakdown-amount {
+    font-size: 22px !important;
+  }
+
+  .category-breakdown-count {
+    margin-left: 0 !important;
+    width: 100% !important;
+    order: 3;
+  }
+
+  .category-breakdown-toggle {
+    margin-left: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .month-navigation-grid button {
+    padding: 6px 2px !important;
+    font-size: 12px !important;
+  }
+    .category-item {
+    padding: 10px 12px !important;
+  }
+
+  .category-item-info {
+    gap: 10px !important;
+    min-width: 0 !important;
+  }
+
+  .category-item-icon {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 22px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .category-item-name {
+    font-size: 15px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .category-item-count {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  .category-item-amount {
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+}
